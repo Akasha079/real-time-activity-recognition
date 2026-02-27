@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Activity Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Real-Time Human Activity Recognition</h1>
+            <div class="status-badges">
+                <span id="stream-badge" class="badge badge-inactive">Stream Off</span>
+                <span id="model-badge" class="badge badge-inactive">No Model</span>
+                <span id="fps-badge" class="badge badge-neutral">0 FPS</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Left Column: Video Feed -->
+        <section class="video-section">
+            <div class="video-container">
+                <img id="video-feed" src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+                <div id="no-feed-overlay" class="no-feed-overlay" style="display: none;">
+                    <p>Camera feed unavailable</p>
+                </div>
+            </div>
+            <div class="activity-display">
+                <div class="activity-label-container">
+                    <span class="activity-prefix">Detected Activity:</span>
+                    <span id="current-activity" class="activity-name">Initializing...</span>
+                </div>
+                <div class="confidence-bar-container">
+                    <div class="confidence-label">Confidence</div>
+                    <div class="confidence-track">
+                        <div id="confidence-bar" class="confidence-fill" style="width: 0%;"></div>
+                    </div>
+                    <span id="confidence-value" class="confidence-text">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: Controls -->
+        <aside class="controls-section">
+            <!-- Data Collection Panel -->
+            <div class="panel">
+                <h2>Data Collection</h2>
+                <div class="form-group">
+                    <label for="activity-select">Activity Label</label>
+                    <select id="activity-select">
+                        {% for activity in activities %}
+                        <option value="{{ activity }}">{{ activity | capitalize }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="button-row">
+                    <button id="btn-start-recording" class="btn btn-primary">
+                        Start Recording
+                    </button>
+                    <button id="btn-stop-recording" class="btn btn-danger" disabled>
+                        Stop Recording
+                    </button>
+                </div>
+                <div class="recording-info">
+                    <span id="recording-status" class="recording-inactive">Not recording</span>
+                    <span id="sample-count">Samples: 0</span>
+                </div>
+
+                <!-- Dataset Stats -->
+                <div class="dataset-stats">
+                    <h3>Dataset Statistics</h3>
+                    <div id="dataset-stats-content">
+                        <p class="muted">No data collected yet.</p>
+                    </div>
+                    <button id="btn-refresh-stats" class="btn btn-small btn-secondary">
+                        Refresh Stats
+                    </button>
+                    <button id="btn-clear-data" class="btn btn-small btn-danger">
+                        Clear All Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Model Training Panel -->
+            <div class="panel">
+                <h2>Model Training</h2>
+                <div class="form-group">
+                    <label for="model-type-select">Model Type</label>
+                    <select id="model-type-select">
+                        <option value="sklearn">Random Forest (sklearn)</option>
+                        <option value="tensorflow">Neural Network (TensorFlow)</option>
+                    </select>
+                </div>
+                <button id="btn-train" class="btn btn-primary btn-full">
+                    Train Model
+                </button>
+                <div id="training-status" class="training-status" style="display: none;">
+                    <div class="spinner"></div>
+                    <span>Training in progress...</span>
+                </div>
+                <div id="training-result" class="training-result" style="display: none;"></div>
+            </div>
+
+            <!-- Activity Log Panel -->
+            <div class="panel">
+                <h2>Activity Log</h2>
+                <div id="activity-log" class="activity-log">
+                    <p class="muted">Activity events will appear here...</p>
+                </div>
+                <button id="btn-clear-log" class="btn btn-small btn-secondary">
+                    Clear Log
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <p>Real-Time Human Activity Recognition System &mdash; MediaPipe + scikit-learn + Flask</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
